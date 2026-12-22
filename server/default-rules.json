@@ -1,0 +1,649 @@
+{
+  "version": "bundled-draft-1",
+  "status": "draft",
+  "rules": [
+    {
+      "id": "tracking",
+      "criterionId": "c174",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [],
+      "order": 1,
+      "evaluator": "tracking",
+      "metrics": [],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "Conversion trigger, event deduplication, action definition, attribution window, tracking verification",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [
+        "efficiency",
+        "return",
+        "quality",
+        "bookings",
+        "sales"
+      ],
+      "next": {
+        "concern": "delivery",
+        "pass": "efficiency"
+      },
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "delivery",
+      "criterionId": "c067",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [],
+      "order": 2,
+      "evaluator": "volume",
+      "metrics": [
+        "impressions",
+        "clicks"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "impressions, clicks",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "quality",
+      "criterionId": "c148",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "quality",
+        "leads",
+        "calls"
+      ],
+      "order": 6,
+      "evaluator": "lead_quality",
+      "metrics": [],
+      "dataSources": [
+        "CRM exact entity match",
+        "Client qualification definition"
+      ],
+      "requiredData": "Unique CRM record_id, account_id, campaign_id, ad_id/asset_group_id, lead_date, currency, leads and qualified_leads",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": true,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null,
+      "crmMetrics": [
+        "leads",
+        "qualifiedLeads"
+      ]
+    },
+    {
+      "id": "bookings",
+      "criterionId": "c152",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "bookings"
+      ],
+      "order": 6,
+      "evaluator": "bookings",
+      "metrics": [],
+      "dataSources": [
+        "CRM exact entity match"
+      ],
+      "requiredData": "Relevant configuration or source evidence",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": true,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null,
+      "crmMetrics": [
+        "leads",
+        "bookings"
+      ]
+    },
+    {
+      "id": "sales",
+      "criterionId": "c155",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "sales"
+      ],
+      "order": 6,
+      "evaluator": "sales",
+      "metrics": [],
+      "dataSources": [
+        "CRM exact entity match"
+      ],
+      "requiredData": "Relevant configuration or source evidence",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": true,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null,
+      "crmMetrics": [
+        "sales",
+        "revenue"
+      ]
+    },
+    {
+      "id": "calls",
+      "criterionId": "c130",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "calls"
+      ],
+      "order": 4,
+      "evaluator": "calls",
+      "metrics": [
+        "calls",
+        "answeredCalls"
+      ],
+      "dataSources": [
+        "Call tracking export",
+        "CRM exact entity match"
+      ],
+      "requiredData": "calls, answeredCalls",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "efficiency",
+      "criterionId": "c124",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "quality",
+        "leads",
+        "calls",
+        "bookings",
+        "sales"
+      ],
+      "order": 3,
+      "evaluator": "cost_per_result",
+      "metrics": [
+        "cost",
+        "conversions"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "Spend, same-action conversions, conversion delay, client cost target",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {
+        "concern": "quality",
+        "missing": "delivery"
+      },
+      "requiresCRM": false,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "return",
+      "criterionId": "c169",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "sales"
+      ],
+      "order": 6,
+      "evaluator": "return",
+      "metrics": [
+        "cost",
+        "value"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "cost, value",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [
+        "tracking"
+      ],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": true,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "traffic",
+      "criterionId": "c083",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "traffic",
+        "leads",
+        "bookings",
+        "quality",
+        "calls",
+        "sales"
+      ],
+      "order": 7,
+      "evaluator": "traffic",
+      "metrics": [
+        "impressions",
+        "clicks"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "impressions, clicks",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "reach",
+      "criterionId": "c068",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "awareness"
+      ],
+      "order": 3,
+      "evaluator": "audience",
+      "metrics": [
+        "reach",
+        "frequency"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "Platform-supported reach/frequency definition, deduplicated comparable period, audience and geography",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "video",
+      "criterionId": "c094",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "video"
+      ],
+      "order": 3,
+      "evaluator": "video",
+      "metrics": [
+        "videoViews"
+      ],
+      "dataSources": [
+        "Platform export",
+        "Client confirmation"
+      ],
+      "requiredData": "Platform-specific view definition, quartiles, watch time, eligible video campaign",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "search_terms",
+      "criterionId": "c046",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads"
+      ],
+      "campaignTypes": [
+        "SEARCH",
+        "Search",
+        "Search AI Max"
+      ],
+      "goals": [
+        "leads",
+        "calls",
+        "quality",
+        "sales",
+        "traffic"
+      ],
+      "order": 8,
+      "evaluator": "keywords",
+      "metrics": [],
+      "dataSources": [
+        "Google Search terms export"
+      ],
+      "requiredData": "Actual search terms, match types, negatives and intent; human review",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "creative",
+      "criterionId": "c066",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [],
+      "order": 9,
+      "evaluator": "creative",
+      "metrics": [],
+      "dataSources": [
+        "Selected creative export",
+        "Client input"
+      ],
+      "requiredData": "Selected ad creative, offer, destination and client service; human review",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    },
+    {
+      "id": "destination",
+      "criterionId": "c106",
+      "industry": "*",
+      "service": "*",
+      "platforms": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads"
+      ],
+      "campaignTypes": [],
+      "goals": [
+        "traffic",
+        "leads",
+        "bookings",
+        "sales",
+        "quality",
+        "calls"
+      ],
+      "order": 10,
+      "evaluator": "destination",
+      "metrics": [],
+      "dataSources": [
+        "Website analytics",
+        "Client input"
+      ],
+      "requiredData": "Destination errors, action visibility and page analytics for the selected ad",
+      "assessmentRule": "Use verified selected-entity evidence; distinguish observed results from hypotheses.",
+      "proceedCondition": "Independent checks may continue. Dependent checks require their listed prerequisites.",
+      "requires": [],
+      "blocks": [],
+      "next": {},
+      "requiresCRM": false,
+      "conversionDependent": false,
+      "policy": {
+        "minDays": null,
+        "minObservations": null,
+        "minConversions": null,
+        "reviewedBasis": ""
+      },
+      "action": "Review in the selected industry, service and conversion context.",
+      "successMeasure": "Same outcome definition and comparable observation period after conversion delay.",
+      "status": "draft",
+      "origin": "catalogue-bootstrap",
+      "benchmark": null
+    }
+  ]
+}

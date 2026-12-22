@@ -1,0 +1,2353 @@
+/**
+ * Adspilot Studio \u2014 Google Ads account exporter, version 1.6
+ * Paste this entire file into a normal OR manager account's Google Ads Scripts editor.
+ * Reads Google Ads and writes ONE workbook per advertiser, with month-prefixed tabs.
+ * No account mutations, external requests, CRM reads, or automatic sharing.
+ * See the supplied instructions for field limits, units, and completeness rules.
+ */
+var CONFIG = {
+  // Manager accounts only: [] exports ALL selectable linked advertisers (max 50).
+  // To select accounts or process batches, list their IDs as strings here.
+  // Example: ['123-456-7890', '234-567-8901']. Ignored in a normal account.
+  MANAGER_ACCOUNT_IDS: [],
+  // Leave BOTH dates empty to export this many calendar months separately.
+  MONTHS_TO_EXPORT: 6,
+  // true: current month through today plus the previous five months (when count is 6).
+  // false: six complete months, excluding the current month.
+  INCLUDE_CURRENT_MONTH: true,
+  // Set BOTH dates to override the default. Custom periods are split at month boundaries.
+  START_DATE: '', // e.g. '2026-11-01'
+  END_DATE: '',   // e.g. '2026-11-30'
+  MAX_ROWS_PER_REPORT: 5000,
+  // Shared data-cell budget across all months in ONE advertiser workbook.
+  MAX_TOTAL_CELLS: 1500000,
+  MIN_SECONDS_REMAINING: 100,
+  // Set a report interval to split large exports across separate runs.
+  // Inclusive zero-based start, exclusive end; 0 means all remaining reports.
+  REPORT_START: 0,
+  REPORT_END: 0
+};
+
+// REPORT_DEFINITIONS and CRITERIA are inserted below; no edits needed there.
+var REPORT_DEFINITIONS = [
+  {
+    "name": "Account",
+    "resource": "customer",
+    "keys": [
+      "customer.resource_name"
+    ],
+    "fields": [
+      "customer.id",
+      "customer.descriptive_name",
+      "customer.currency_code",
+      "customer.time_zone",
+      "customer.auto_tagging_enabled",
+      "customer.conversion_tracking_setting.conversion_tracking_id",
+      "customer.conversion_tracking_setting.google_ads_conversion_customer"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Campaign_setup",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "campaign.name",
+      "campaign.status",
+      "campaign.primary_status",
+      "campaign.primary_status_reasons",
+      "campaign.advertising_channel_type",
+      "campaign.advertising_channel_sub_type",
+      "campaign.start_date_time",
+      "campaign.end_date_time",
+      "campaign.campaign_budget",
+      "campaign_budget.amount_micros",
+      "campaign_budget.total_amount_micros",
+      "campaign_budget.explicitly_shared",
+      "campaign.bidding_strategy",
+      "campaign.bidding_strategy_type",
+      "campaign.target_cpa.target_cpa_micros",
+      "campaign.target_roas.target_roas",
+      "campaign.maximize_conversions.target_cpa_micros",
+      "campaign.maximize_conversion_value.target_roas",
+      "campaign.manual_cpc.enhanced_cpc_enabled",
+      "campaign.network_settings.target_google_search",
+      "campaign.network_settings.target_search_network",
+      "campaign.network_settings.target_content_network",
+      "campaign.geo_target_type_setting.positive_geo_target_type",
+      "campaign.geo_target_type_setting.negative_geo_target_type",
+      "campaign.targeting_setting.target_restrictions",
+      "campaign.frequency_caps",
+      "campaign.asset_automation_settings",
+      "campaign.final_url_suffix",
+      "campaign.tracking_url_template"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Bidding_strategies",
+    "resource": "bidding_strategy",
+    "keys": [
+      "bidding_strategy.resource_name"
+    ],
+    "fields": [
+      "bidding_strategy.id",
+      "bidding_strategy.name",
+      "bidding_strategy.type",
+      "bidding_strategy.status",
+      "bidding_strategy.target_cpa.target_cpa_micros",
+      "bidding_strategy.target_roas.target_roas",
+      "bidding_strategy.maximize_conversions.target_cpa_micros",
+      "bidding_strategy.maximize_conversion_value.target_roas"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Ad_groups",
+    "resource": "ad_group",
+    "keys": [
+      "ad_group.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "ad_group.name",
+      "ad_group.status",
+      "ad_group.type",
+      "ad_group.cpc_bid_micros",
+      "ad_group.target_cpa_micros",
+      "ad_group.target_roas",
+      "ad_group.targeting_setting.target_restrictions",
+      "ad_group.optimized_targeting_enabled"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Campaign_totals",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "campaign.name",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Campaign_daily",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.date"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Delivery_hour",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.day_of_week",
+      "segments.hour"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Delivery_device",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.device"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Delivery_network",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.ad_network_type"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Click_types",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.click_type"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Visibility",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.unique_users",
+      "metrics.average_impression_frequency_per_user",
+      "metrics.search_impression_share",
+      "metrics.search_rank_lost_impression_share",
+      "metrics.search_budget_lost_impression_share",
+      "metrics.content_impression_share",
+      "metrics.content_rank_lost_impression_share",
+      "metrics.content_budget_lost_impression_share",
+      "metrics.active_view_impressions",
+      "metrics.active_view_viewability",
+      "metrics.active_view_measurable_impressions",
+      "metrics.active_view_measurability"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Engagement_video",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.engagements",
+      "metrics.engagement_rate",
+      "metrics.average_cpe",
+      "metrics.interaction_rate",
+      "metrics.video_trueview_views",
+      "metrics.video_trueview_view_rate",
+      "metrics.trueview_average_cpv",
+      "metrics.video_quartile_p25_rate",
+      "metrics.video_quartile_p50_rate",
+      "metrics.video_quartile_p75_rate",
+      "metrics.video_quartile_p100_rate",
+      "metrics.average_video_watch_time_duration_millis",
+      "metrics.video_watch_time_duration_millis"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Conversion_actions",
+    "resource": "conversion_action",
+    "keys": [
+      "conversion_action.resource_name"
+    ],
+    "fields": [
+      "conversion_action.id",
+      "conversion_action.name",
+      "conversion_action.status",
+      "conversion_action.type",
+      "conversion_action.category",
+      "conversion_action.origin",
+      "conversion_action.primary_for_goal",
+      "conversion_action.include_in_conversions_metric",
+      "conversion_action.counting_type",
+      "conversion_action.click_through_lookback_window_days",
+      "conversion_action.view_through_lookback_window_days",
+      "conversion_action.attribution_model_settings.attribution_model",
+      "conversion_action.attribution_model_settings.data_driven_model_status",
+      "conversion_action.value_settings.default_value",
+      "conversion_action.value_settings.default_currency_code",
+      "conversion_action.value_settings.always_use_default_value",
+      "conversion_action.phone_call_duration_seconds"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Campaign_goals",
+    "resource": "campaign_conversion_goal",
+    "keys": [
+      "campaign_conversion_goal.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "campaign_conversion_goal.category",
+      "campaign_conversion_goal.origin",
+      "campaign_conversion_goal.biddable"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Customer_goals",
+    "resource": "customer_conversion_goal",
+    "keys": [
+      "customer_conversion_goal.resource_name"
+    ],
+    "fields": [
+      "customer_conversion_goal.category",
+      "customer_conversion_goal.origin",
+      "customer_conversion_goal.biddable"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Goal_config",
+    "resource": "conversion_goal_campaign_config",
+    "keys": [
+      "conversion_goal_campaign_config.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "conversion_goal_campaign_config.goal_config_level",
+      "conversion_goal_campaign_config.custom_conversion_goal"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Custom_goals",
+    "resource": "custom_conversion_goal",
+    "keys": [
+      "custom_conversion_goal.resource_name"
+    ],
+    "fields": [
+      "custom_conversion_goal.id",
+      "custom_conversion_goal.name",
+      "custom_conversion_goal.status",
+      "custom_conversion_goal.conversion_actions"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Results_by_action",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.conversion_action"
+    ],
+    "fields": [
+      "campaign.id",
+      "segments.conversion_action_name",
+      "segments.conversion_action_category",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Conversion_lag",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.conversion_lag_bucket"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Conversion_attribution",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name",
+      "segments.conversion_attribution_event_type"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Campaign_targeting",
+    "resource": "campaign_criterion",
+    "keys": [
+      "campaign_criterion.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "campaign_criterion.criterion_id",
+      "campaign_criterion.type",
+      "campaign_criterion.status",
+      "campaign_criterion.negative",
+      "campaign_criterion.bid_modifier",
+      "campaign_criterion.location.geo_target_constant",
+      "campaign_criterion.proximity.address.city_name",
+      "campaign_criterion.proximity.address.country_code",
+      "campaign_criterion.proximity.address.postal_code",
+      "campaign_criterion.proximity.address.province_code",
+      "campaign_criterion.proximity.address.province_name",
+      "campaign_criterion.proximity.address.street_address",
+      "campaign_criterion.proximity.radius",
+      "campaign_criterion.proximity.radius_units",
+      "campaign_criterion.proximity.geo_point.latitude_in_micro_degrees",
+      "campaign_criterion.proximity.geo_point.longitude_in_micro_degrees",
+      "campaign_criterion.language.language_constant",
+      "campaign_criterion.device.type",
+      "campaign_criterion.ad_schedule.day_of_week",
+      "campaign_criterion.ad_schedule.start_hour",
+      "campaign_criterion.ad_schedule.start_minute",
+      "campaign_criterion.ad_schedule.end_hour",
+      "campaign_criterion.ad_schedule.end_minute",
+      "campaign_criterion.keyword.text",
+      "campaign_criterion.keyword.match_type",
+      "campaign_criterion.user_list.user_list",
+      "campaign_criterion.user_interest.user_interest_category",
+      "campaign_criterion.age_range.type",
+      "campaign_criterion.gender.type",
+      "campaign_criterion.topic.path",
+      "campaign_criterion.placement.url",
+      "campaign_criterion.youtube_video.video_id"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Ad_group_targeting",
+    "resource": "ad_group_criterion",
+    "keys": [
+      "ad_group_criterion.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "ad_group_criterion.criterion_id",
+      "ad_group_criterion.type",
+      "ad_group_criterion.status",
+      "ad_group_criterion.negative",
+      "ad_group_criterion.bid_modifier",
+      "ad_group_criterion.keyword.text",
+      "ad_group_criterion.keyword.match_type",
+      "ad_group_criterion.age_range.type",
+      "ad_group_criterion.gender.type",
+      "ad_group_criterion.user_list.user_list",
+      "ad_group_criterion.user_interest.user_interest_category",
+      "ad_group_criterion.custom_audience.custom_audience",
+      "ad_group_criterion.audience.audience",
+      "ad_group_criterion.placement.url",
+      "ad_group_criterion.youtube_video.video_id",
+      "ad_group_criterion.topic.path",
+      "ad_group_criterion.quality_info.quality_score",
+      "ad_group_criterion.quality_info.creative_quality_score",
+      "ad_group_criterion.quality_info.post_click_quality_score",
+      "ad_group_criterion.quality_info.search_predicted_ctr",
+      "ad_group_criterion.approval_status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Shared_sets",
+    "resource": "shared_set",
+    "keys": [
+      "shared_set.resource_name"
+    ],
+    "fields": [
+      "shared_set.id",
+      "shared_set.name",
+      "shared_set.type",
+      "shared_set.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Shared_negatives",
+    "resource": "shared_criterion",
+    "keys": [
+      "shared_criterion.resource_name"
+    ],
+    "fields": [
+      "shared_set.id",
+      "shared_criterion.type",
+      "shared_criterion.keyword.text",
+      "shared_criterion.keyword.match_type",
+      "shared_criterion.placement.url"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Shared_set_links",
+    "resource": "campaign_shared_set",
+    "keys": [
+      "campaign_shared_set.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "campaign_shared_set.shared_set",
+      "campaign_shared_set.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "User_lists",
+    "resource": "user_list",
+    "keys": [
+      "user_list.resource_name"
+    ],
+    "fields": [
+      "user_list.id",
+      "user_list.name",
+      "user_list.type",
+      "user_list.membership_status",
+      "user_list.size_for_search",
+      "user_list.size_for_display",
+      "user_list.eligible_for_search",
+      "user_list.eligible_for_display",
+      "user_list.membership_life_span"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Audiences",
+    "resource": "audience",
+    "keys": [
+      "audience.resource_name"
+    ],
+    "fields": [
+      "audience.id",
+      "audience.name",
+      "audience.description",
+      "audience.dimensions",
+      "audience.exclusion_dimension"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Custom_audiences",
+    "resource": "custom_audience",
+    "keys": [
+      "custom_audience.resource_name"
+    ],
+    "fields": [
+      "custom_audience.id",
+      "custom_audience.name",
+      "custom_audience.type",
+      "custom_audience.status",
+      "custom_audience.members"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Keywords",
+    "resource": "keyword_view",
+    "keys": [
+      "keyword_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "ad_group_criterion.criterion_id",
+      "ad_group_criterion.keyword.text",
+      "ad_group_criterion.keyword.match_type",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Search_terms",
+    "resource": "search_term_view",
+    "keys": [
+      "search_term_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "search_term_view.search_term",
+      "search_term_view.status",
+      "segments.search_term_match_type",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Ads",
+    "resource": "ad_group_ad",
+    "keys": [
+      "ad_group_ad.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "ad_group_ad.status",
+      "ad_group_ad.primary_status",
+      "ad_group_ad.policy_summary.approval_status",
+      "ad_group_ad.policy_summary.policy_topic_entries",
+      "ad_group_ad.ad.id",
+      "ad_group_ad.ad.type",
+      "ad_group_ad.ad.name",
+      "ad_group_ad.ad.final_urls",
+      "ad_group_ad.ad.final_mobile_urls",
+      "ad_group_ad.ad.display_url",
+      "ad_group_ad.ad.responsive_search_ad.headlines",
+      "ad_group_ad.ad.responsive_search_ad.descriptions",
+      "ad_group_ad.ad.responsive_search_ad.path1",
+      "ad_group_ad.ad.responsive_search_ad.path2",
+      "ad_group_ad.ad.responsive_display_ad.headlines",
+      "ad_group_ad.ad.responsive_display_ad.long_headline",
+      "ad_group_ad.ad.responsive_display_ad.descriptions",
+      "ad_group_ad.ad.responsive_display_ad.marketing_images",
+      "ad_group_ad.ad.responsive_display_ad.youtube_videos",
+      "ad_group_ad.ad.video_ad.video.asset"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Ad_results",
+    "resource": "ad_group_ad",
+    "keys": [
+      "ad_group_ad.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "ad_group_ad.ad.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Assets",
+    "resource": "asset",
+    "keys": [
+      "asset.resource_name"
+    ],
+    "fields": [
+      "asset.id",
+      "asset.name",
+      "asset.type",
+      "asset.final_urls",
+      "asset.text_asset.text",
+      "asset.image_asset.full_size.url",
+      "asset.image_asset.full_size.width_pixels",
+      "asset.image_asset.full_size.height_pixels",
+      "asset.youtube_video_asset.youtube_video_id",
+      "asset.sitelink_asset.link_text",
+      "asset.sitelink_asset.description1",
+      "asset.sitelink_asset.description2",
+      "asset.call_asset.country_code",
+      "asset.call_asset.phone_number",
+      "asset.call_asset.call_conversion_action",
+      "asset.call_asset.call_conversion_reporting_state",
+      "asset.callout_asset.callout_text",
+      "asset.structured_snippet_asset.header",
+      "asset.structured_snippet_asset.values",
+      "asset.price_asset.price_qualifier",
+      "asset.price_asset.price_offerings",
+      "asset.promotion_asset.promotion_target",
+      "asset.promotion_asset.percent_off",
+      "asset.promotion_asset.money_amount_off.amount_micros",
+      "asset.promotion_asset.money_amount_off.currency_code",
+      "asset.promotion_asset.promotion_code",
+      "asset.lead_form_asset.headline",
+      "asset.lead_form_asset.description",
+      "asset.lead_form_asset.call_to_action_type",
+      "asset.lead_form_asset.fields",
+      "asset.lead_form_asset.custom_question_fields"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Customer_asset_links",
+    "resource": "customer_asset",
+    "keys": [
+      "customer_asset.resource_name"
+    ],
+    "fields": [
+      "customer_asset.asset",
+      "customer_asset.field_type",
+      "customer_asset.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Campaign_asset_links",
+    "resource": "campaign_asset",
+    "keys": [
+      "campaign_asset.resource_name"
+    ],
+    "fields": [
+      "campaign_asset.asset",
+      "campaign_asset.field_type",
+      "campaign_asset.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Ad_group_asset_links",
+    "resource": "ad_group_asset",
+    "keys": [
+      "ad_group_asset.resource_name"
+    ],
+    "fields": [
+      "ad_group_asset.asset",
+      "ad_group_asset.field_type",
+      "ad_group_asset.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Asset_groups",
+    "resource": "asset_group",
+    "keys": [
+      "asset_group.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "asset_group.id",
+      "asset_group.name",
+      "asset_group.status",
+      "asset_group.final_urls",
+      "asset_group.final_mobile_urls",
+      "asset_group.path1",
+      "asset_group.path2"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Asset_group_results",
+    "resource": "asset_group",
+    "keys": [
+      "asset_group.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "asset_group.id",
+      "asset_group.name",
+      "asset_group.status",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.conversions_value"
+    ],
+    "dated": true,
+    "where": "campaign.advertising_channel_type = 'PERFORMANCE_MAX'"
+  },
+  {
+    "name": "Asset_group_links",
+    "resource": "asset_group_asset",
+    "keys": [
+      "asset_group_asset.resource_name"
+    ],
+    "fields": [
+      "asset_group.id",
+      "asset_group_asset.asset",
+      "asset_group_asset.field_type",
+      "asset_group_asset.status"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Asset_group_signals",
+    "resource": "asset_group_signal",
+    "keys": [
+      "asset_group_signal.resource_name"
+    ],
+    "fields": [
+      "asset_group.id",
+      "asset_group_signal.audience.audience",
+      "asset_group_signal.search_theme.text"
+    ],
+    "dated": false,
+    "where": ""
+  },
+  {
+    "name": "Landing_pages",
+    "resource": "landing_page_view",
+    "keys": [
+      "landing_page_view.resource_name"
+    ],
+    "fields": [
+      "landing_page_view.unexpanded_final_url",
+      "metrics.clicks",
+      "metrics.impressions",
+      "metrics.cost_micros",
+      "metrics.speed_score",
+      "metrics.mobile_friendly_clicks_percentage",
+      "metrics.valid_accelerated_mobile_pages_clicks_percentage"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Expanded_landing_pages",
+    "resource": "expanded_landing_page_view",
+    "keys": [
+      "expanded_landing_page_view.resource_name"
+    ],
+    "fields": [
+      "expanded_landing_page_view.expanded_final_url",
+      "metrics.clicks",
+      "metrics.impressions",
+      "metrics.cost_micros"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Calls",
+    "resource": "call_view",
+    "keys": [
+      "call_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "call_view.start_call_date_time",
+      "call_view.end_call_date_time",
+      "call_view.call_duration_seconds",
+      "call_view.call_status",
+      "call_view.type",
+      "call_view.call_tracking_display_location"
+    ],
+    "dated": true,
+    "where": "",
+    "dateField": "call_view.start_call_date_time"
+  },
+  {
+    "name": "Phone_metrics",
+    "resource": "campaign",
+    "keys": [
+      "campaign.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.phone_impressions",
+      "metrics.phone_calls",
+      "metrics.phone_through_rate"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Geographic_results",
+    "resource": "geographic_view",
+    "keys": [
+      "geographic_view.resource_name",
+      "campaign.id"
+    ],
+    "fields": [
+      "campaign.id",
+      "geographic_view.country_criterion_id",
+      "geographic_view.location_type",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "User_locations",
+    "resource": "user_location_view",
+    "keys": [
+      "user_location_view.resource_name",
+      "campaign.id"
+    ],
+    "fields": [
+      "campaign.id",
+      "user_location_view.country_criterion_id",
+      "user_location_view.targeting_location",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Age_results",
+    "resource": "age_range_view",
+    "keys": [
+      "age_range_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Gender_results",
+    "resource": "gender_view",
+    "keys": [
+      "gender_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Audience_results",
+    "resource": "ad_group_audience_view",
+    "keys": [
+      "ad_group_audience_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Campaign_audience_results",
+    "resource": "campaign_audience_view",
+    "keys": [
+      "campaign_audience_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Placements",
+    "resource": "detail_placement_view",
+    "keys": [
+      "detail_placement_view.resource_name"
+    ],
+    "fields": [
+      "campaign.id",
+      "ad_group.id",
+      "detail_placement_view.display_name",
+      "detail_placement_view.placement",
+      "detail_placement_view.placement_type",
+      "detail_placement_view.target_url",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.interactions",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.average_cpm",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.view_through_conversions"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Shopping_products",
+    "resource": "shopping_performance_view",
+    "keys": [
+      "segments.product_item_id",
+      "segments.product_merchant_id",
+      "campaign.id"
+    ],
+    "fields": [
+      "segments.product_title",
+      "segments.product_brand",
+      "segments.product_type_l1",
+      "metrics.impressions",
+      "metrics.clicks",
+      "metrics.ctr",
+      "metrics.average_cpc",
+      "metrics.cost_micros",
+      "metrics.conversions",
+      "metrics.all_conversions",
+      "metrics.conversions_value",
+      "metrics.all_conversions_value",
+      "metrics.cost_per_conversion",
+      "metrics.conversions_from_interactions_rate"
+    ],
+    "dated": true,
+    "where": ""
+  },
+  {
+    "name": "Location_names",
+    "resource": "geo_target_constant",
+    "keys": [
+      "geo_target_constant.resource_name"
+    ],
+    "fields": [
+      "geo_target_constant.id",
+      "geo_target_constant.name",
+      "geo_target_constant.canonical_name",
+      "geo_target_constant.country_code",
+      "geo_target_constant.target_type"
+    ],
+    "dated": false,
+    "where": "geo_target_constant.id IN (__LOCATION_IDS__)"
+  }
+];
+var CRITERIA = [
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Specific product or service"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Desired customer action"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Target cost per result"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Platform"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Channel / campaign type"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Campaign, ad group / ad set and ad identifiers"
+  },
+  {
+    "section": "1. Business and campaign information",
+    "criterion": "Reporting period, account currency and time zone"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Conversion location: website, phone, form, messaging, app or store"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Selected conversion action"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Primary and secondary conversion actions, where supported"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Selected optimization event / performance goal"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Campaign and ad delivery status"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Start and end dates"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Ad schedule"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Budget"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Bidding strategy"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Bid, cost or return targets, where applicable"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Placement and network settings"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Device settings"
+  },
+  {
+    "section": "2. Campaign setup",
+    "criterion": "Attribution settings"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Target locations and excluded locations"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Location targeting settings, where available"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Age"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Gender, where available"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Language"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Interests"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Behaviours"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Audience segments"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Custom / customer-list audiences"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Remarketing audiences"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Lookalike or similar audience options, where supported"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Audience exclusions"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Automated audience expansion settings"
+  },
+  {
+    "section": "3. Audience and targeting",
+    "criterion": "Estimated audience size, where available"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Target keywords"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Keyword match types"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Negative keywords"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Actual search terms, where reported"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Keyword status"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Keyword-level results"
+  },
+  {
+    "section": "4. Keywords and search targeting",
+    "criterion": "Keyword diagnostic scores, where available"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Ad format"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Headline"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Description / primary text"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Image"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Video"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Product or service shown"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Offer"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Price or promotion"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Call to action"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Display URL and destination URL"
+  },
+  {
+    "section": "5. Ad message and creative",
+    "criterion": "Additional assets: call assets, sitelinks, lead forms, etc"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Impressions"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Reach / unique reach, where available"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Frequency, where available"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Spend"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "CPM: cost per 1,000 impressions"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Delivery by day and hour"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Delivery by location"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Delivery by audience segment"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Delivery by placement / network"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Delivery by device"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Impression share and lost impression share, where applicable"
+  },
+  {
+    "section": "6. Delivery and visibility metrics",
+    "criterion": "Viewable impressions and viewability rate, where applicable"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Clicks / interactions"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Link clicks"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Outbound clicks, where available"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Click-through rate: CTR"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Cost per click: CPC"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Reactions / likes"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Shares"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Saves"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Profile / page visits"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Followers gained"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Engagement rate"
+  },
+  {
+    "section": "7. Click and engagement metrics",
+    "criterion": "Cost per engagement"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Video starts / plays"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Video views, using the platform\u2019s definition"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "View rate"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Average watch time"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Total watch time"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Views at 25%, 50%, 75% and completion"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Video completion rate"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Cost per video view"
+  },
+  {
+    "section": "8. Video metrics",
+    "criterion": "Clicks and conversions associated with the video"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Landing page views"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Page loading speed"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Mobile usability"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Destination / link errors"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Form length and required fields"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Form starts"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Form submissions"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Form completion rate"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Form abandonment"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Phone-button clicks"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Booking starts and completions"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Messaging conversations started"
+  },
+  {
+    "section": "9. Destination and conversion experience",
+    "criterion": "Drop-off between steps"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Total conversions, separated by action"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Total leads"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Leads by source: calls, forms, messages, bookings, etc"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Conversion rate, with the denominator recorded"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Cost per conversion"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Cost per lead"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Conversion value"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Time from ad interaction to conversion"
+  },
+  {
+    "section": "10. Lead and conversion results",
+    "criterion": "Click-through versus view-through conversions, where reported"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Call-button clicks"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Actual calls received"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Answered calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Missed calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Connected calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Call duration"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Calls meeting a duration threshold"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Qualified calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Bookings from calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Sales / completed jobs from calls"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Cost per call"
+  },
+  {
+    "section": "11. Call results",
+    "criterion": "Cost per qualified call"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Qualified versus unqualified leads"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Appointments booked"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Appointments attended"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Quotes issued"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Sales / jobs won"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Lead-to-booking rate"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Lead-to-sale rate"
+  },
+  {
+    "section": "12. Lead quality and sales outcomes",
+    "criterion": "Revenue per lead"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Cost per qualified lead"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Cost per booking"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Cost per acquired customer"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Cost per completed job"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Attributed revenue"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "Average sale / job value"
+  },
+  {
+    "section": "13. Financial outcomes",
+    "criterion": "ROAS: attributed revenue \u00f7 ad spend"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Tracking tag / pixel status"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Events being recorded"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Duplicate event handling"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Call-tracking coverage"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Missing data"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Data last updated"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Attribution window and model"
+  },
+  {
+    "section": "14. Tracking and data reliability",
+    "criterion": "Whether results are observed, estimated or modeled"
+  }
+];
+
+var COMPATIBILITY_NOTES = [
+  [
+    "Campaign_setup",
+    "campaign.start_date",
+    "campaign.start_date_time",
+    "Use the current datetime field. Values are in the advertiser account time zone."
+  ],
+  [
+    "Campaign_setup",
+    "campaign.end_date",
+    "campaign.end_date_time",
+    "Use the current datetime field. Values are in the advertiser account time zone."
+  ],
+  [
+    "Campaign_setup",
+    "campaign.url_expansion_opt_out",
+    "campaign.asset_automation_settings",
+    "Export current asset automation entries as JSON; inspect the FINAL_URL_EXPANSION_TEXT_ASSET_AUTOMATION entry and its status. This is not a direct boolean replacement."
+  ],
+  [
+    "Ad_groups",
+    "ad_group.targeting_expansion.optimized_targeting_enabled",
+    "Not queried",
+    "Invalid nested field removed. ad_group.optimized_targeting_enabled is already exported."
+  ],
+  [
+    "Click_types",
+    "metrics.view_through_conversions",
+    "Not queried",
+    "Not supported with segments.click_type. Account/campaign totals still export view-through conversions."
+  ],
+  [
+    "Engagement_video",
+    "metrics.video_views",
+    "Not queried",
+    "Removed obsolete field; current metrics.video_trueview_views is already exported. TrueView definitions apply."
+  ],
+  [
+    "Engagement_video",
+    "metrics.video_view_rate",
+    "Not queried",
+    "Removed obsolete field; current metrics.video_trueview_view_rate is already exported. TrueView definitions apply."
+  ],
+  [
+    "Engagement_video",
+    "metrics.average_cpv",
+    "Not queried",
+    "Removed obsolete field; current metrics.trueview_average_cpv is already exported. TrueView definitions apply."
+  ],
+  [
+    "Engagement_video",
+    "metrics.youtube_earned_likes",
+    "Not queried",
+    "Rejected by the live Scripts reporting version. No equivalent is assumed; this outcome is not exported by this version."
+  ],
+  [
+    "Engagement_video",
+    "metrics.youtube_earned_shares",
+    "Not queried",
+    "Rejected by the live Scripts reporting version. No equivalent is assumed; this outcome is not exported by this version."
+  ],
+  [
+    "Engagement_video",
+    "metrics.youtube_earned_subscribers",
+    "Not queried",
+    "Rejected by the live Scripts reporting version. No equivalent is assumed; this outcome is not exported by this version."
+  ],
+  [
+    "Engagement_video",
+    "metrics.youtube_earned_views",
+    "Not queried",
+    "Rejected by the live Scripts reporting version. No equivalent is assumed; this outcome is not exported by this version."
+  ],
+  [
+    "Engagement_video",
+    "metrics.youtube_earned_playlist_additions",
+    "Not queried",
+    "Rejected by the live Scripts reporting version. No equivalent is assumed; this outcome is not exported by this version."
+  ],
+  [
+    "Campaign_targeting",
+    "campaign_criterion.proximity.address",
+    "campaign_criterion.proximity.address.city_name, campaign_criterion.proximity.address.country_code, campaign_criterion.proximity.address.postal_code, campaign_criterion.proximity.address.province_code, campaign_criterion.proximity.address.province_name, campaign_criterion.proximity.address.street_address",
+    "Select individual address fields; the parent message is not selectable."
+  ],
+  [
+    "Campaign_targeting",
+    "campaign_criterion.proximity.geo_point",
+    "campaign_criterion.proximity.geo_point.latitude_in_micro_degrees, campaign_criterion.proximity.geo_point.longitude_in_micro_degrees",
+    "Select individual coordinate fields; divide micro-degrees by 1000000 for decimal degrees."
+  ],
+  [
+    "Ad_group_targeting",
+    "ad_group_criterion.policy_summary.approval_status",
+    "ad_group_criterion.approval_status",
+    "Use the criterion approval_status field directly."
+  ],
+  [
+    "Ads",
+    "ad_group_ad.ad.call_ad.headline1",
+    "Not queried",
+    "Legacy CallAd fields are unavailable in the reporting version used for this workbook. RSA text and call assets remain exported; no equivalent legacy text is invented."
+  ],
+  [
+    "Ads",
+    "ad_group_ad.ad.call_ad.headline2",
+    "Not queried",
+    "Legacy CallAd fields are unavailable in the reporting version used for this workbook. RSA text and call assets remain exported; no equivalent legacy text is invented."
+  ],
+  [
+    "Ads",
+    "ad_group_ad.ad.call_ad.description1",
+    "Not queried",
+    "Legacy CallAd fields are unavailable in the reporting version used for this workbook. RSA text and call assets remain exported; no equivalent legacy text is invented."
+  ],
+  [
+    "Ads",
+    "ad_group_ad.ad.call_ad.description2",
+    "Not queried",
+    "Legacy CallAd fields are unavailable in the reporting version used for this workbook. RSA text and call assets remain exported; no equivalent legacy text is invented."
+  ],
+  [
+    "Assets",
+    "asset.promotion_asset.money_amount_off",
+    "asset.promotion_asset.money_amount_off.amount_micros, asset.promotion_asset.money_amount_off.currency_code",
+    "Select amount and currency separately; the parent message is not selectable."
+  ],
+  [
+    "Asset_group_links",
+    "asset_group_asset.performance_label",
+    "Not queried",
+    "Field was rejected by the live runtime. Asset links remain available; an aggregate quality label is not fabricated."
+  ],
+  [
+    "Placements",
+    "metrics.conversions_from_interactions_rate",
+    "Not queried",
+    "Not supported by detail_placement_view. Do not silently substitute a click-based rate for an interaction-based rate."
+  ],
+  [
+    "Shopping_products",
+    "metrics.interactions",
+    "Not queried",
+    "Metric is not supported by shopping_performance_view. CPM can be derived as cost_micros / 1000000 / impressions * 1000 only when impressions > 0; other removed metrics are not inferred."
+  ],
+  [
+    "Shopping_products",
+    "metrics.average_cpm",
+    "Not queried",
+    "Metric is not supported by shopping_performance_view. CPM can be derived as cost_micros / 1000000 / impressions * 1000 only when impressions > 0; other removed metrics are not inferred."
+  ],
+  [
+    "Shopping_products",
+    "metrics.view_through_conversions",
+    "Not queried",
+    "Metric is not supported by shopping_performance_view. CPM can be derived as cost_micros / 1000000 / impressions * 1000 only when impressions > 0; other removed metrics are not inferred."
+  ],
+  [
+    "Calls",
+    "segments.date filter",
+    "call_view.start_call_date_time filter",
+    "Use inclusive account-local start/end timestamps (00:00:00 through 23:59:59). Call details are not segmented performance metrics."
+  ]
+];
+
+function main() {
+  validateConfig_();
+  if (typeof AdsManagerApp !== 'undefined') {
+    runManager_();
+  } else {
+    var result = exportAccount_();
+    Logger.log('ACCOUNT EXPORT STATUS: ' + result.status);
+  }
+}
+
+function normalizedAccountId_(id) {
+  if (typeof id !== 'string' || !/^(?:\d{10}|\d{3}-\d{3}-\d{4})$/.test(id))
+    throw Error('Account IDs must be strings with 10 digits, optionally formatted 123-456-7890.');
+  return id.replace(/-/g, '');
+}
+
+function runManager_() {
+  var requested = CONFIG.MANAGER_ACCOUNT_IDS.map(normalizedAccountId_);
+  requested = requested.filter(function(id, i) { return requested.indexOf(id) === i; });
+  if (requested.length > 50) throw Error('Maximum 50 accounts per manager run. Split MANAGER_ACCOUNT_IDS into batches.');
+  var selector = AdsManagerApp.accounts();
+  if (requested.length) selector = selector.withIds(requested);
+  // Fetch one extra account to detect a batch that exceeds Google's parallel limit.
+  var iterator = selector.withLimit(51).get();
+  var selected = [], names = [], found = {};
+  while (iterator.hasNext()) {
+    var account = iterator.next();
+    var id = normalizedAccountId_(account.getCustomerId());
+    selected.push(id); names.push(account.getName() + ' (' + account.getCustomerId() + ')'); found[id] = true;
+  }
+  if (selected.length > 50) throw Error('More than 50 linked advertisers found. Set MANAGER_ACCOUNT_IDS to a batch of at most 50; no accounts exported.');
+  var missing = requested.filter(function(id) { return !found[id]; });
+  if (missing.length) throw Error('These requested advertisers are not selectable under this manager: ' + missing.join(', ') + '. Check IDs, access and account status. No accounts exported.');
+  if (!selected.length) { Logger.log('No selectable linked advertiser accounts found. Nothing exported.'); return; }
+  Logger.log('MANAGER MODE: exporting ' + selected.length + ' advertisers: ' + names.join('; '));
+  Logger.log('Each account gets one workbook containing all months in month-prefixed tabs. MANAGER EXPORT INDEX is logged when the callback finishes.');
+  AdsManagerApp.accounts().withIds(selected).executeInParallel('exportManagedAccount', 'managerExportFinished');
+}
+
+// Called directly by Google in each selected advertiser context; do not call main().
+function exportManagedAccount() {
+  try {
+    return JSON.stringify(exportAccount_());
+  } catch(e) {
+    Logger.log('ACCOUNT EXPORT FAILED: ' + String(e));
+    return JSON.stringify({accountId: AdsApp.currentAccount().getCustomerId(),
+      accountName: AdsApp.currentAccount().getName(), status:'ERROR', error:String(e)});
+  }
+}
+
+// Called once in the manager context after all account workers finish.
+function managerExportFinished(results) {
+  var ss = SpreadsheetApp.create('Adspilot manager export index ' + new Date().toISOString().replace(/[:.]/g, '-'));
+  Logger.log('MANAGER EXPORT INDEX: ' + ss.getUrl());
+  var grid = [['account_id','account_name','execution_status','export_status','spreadsheet_url','currency','time_zone','period_start','period_end','report_status_counts','details']];
+  results.forEach(function(result) {
+    var payload = {}, execution = result.getStatus(), details = result.getError() || '';
+    if (execution === 'OK') {
+      try {
+        var raw = result.getReturnValue();
+        if (!raw) throw Error('Worker returned no export receipt.');
+        payload = JSON.parse(raw);
+        if (!payload || typeof payload !== 'object' || !payload.status) throw Error('Invalid export receipt.');
+      } catch(e) { payload = {status:'INVALID_RECEIPT'}; details = String(e); }
+    }
+    var status = payload.status || execution;
+    if (execution !== 'OK') details += ' Account may have a partial combined workbook: inspect its execution logs for MONTHLY EXPORT INDEX or EXPORT SPREADSHEET.';
+    grid.push([result.getCustomerId(),payload.accountName || '',execution,status,payload.url || '',
+      payload.currency || '',payload.timeZone || '',payload.start || '',payload.end || '',
+      payload.reportStatusCounts ? JSON.stringify(payload.reportStatusCounts) : '',payload.error || details].map(cell_));
+  });
+  var sheet = ss.getSheets()[0]; sheet.setName('Account_exports'); writeGrid_(sheet,grid);
+  SpreadsheetApp.flush();
+  Logger.log('MANAGER EXPORT INDEX: ' + ss.getUrl());
+}
+
+function exportPeriod_(range, onCreated, workbook, sharedBudget) {
+  validateConfig_();
+  var acct = AdsApp.currentAccount();
+  var stamp = new Date().toISOString();
+  var ss = workbook || SpreadsheetApp.create('Adspilot export ' + acct.getCustomerId() + ' ' + range.month + ' ' + stamp.replace(/[:.]/g, '-'));
+  var prefix = workbook ? range.month + '_' : '';
+  var state = {ss:ss, range:range, stamp:stamp, logs:[], outcomes:{}, cells:sharedBudget ? sharedBudget.used : 0,
+    sharedBudget:sharedBudget, tabPrefix:prefix, locations:{}};
+  var info = [
+    ['key','value'], ['exporter_version','1.6'], ['platform','Google Ads'],
+    ['account_id',acct.getCustomerId()], ['account_name',acct.getName()],
+    ['currency',acct.getCurrencyCode()], ['time_zone',acct.getTimeZone()],
+    ['report_start_date',range.start], ['report_end_date',range.end],
+    ['export_started_utc',stamp], ['export_finished_utc',''], ['run_status','RUNNING'],
+    ['scope','Monthly section within one advertiser workbook; settings reflect export time, not historical month-end state'],
+    ['settings_snapshot','Current settings at export time, not historical settings'],
+    ['money_units','Fields ending in micros, including cost_per_conversion and average CPC/CPM/CPV, are monetary micros; divide by 1000000. Conversion values are currency units.'],
+    ['rates','GAQL rate fields normally use fractions (0.25 = 25%). Consult the field definition.'],
+    ['null_policy','Blank means absent/not returned/unsupported; it is not zero. Read Export_log.'],
+    ['aggregation','Do not sum reports across tabs: they repeat account activity at different grains.'],
+    ['limits','Rows per report: '+CONFIG.MAX_ROWS_PER_REPORT+'; global data cell budget: '+CONFIG.MAX_TOTAL_CELLS],
+    ['coverage','Criteria_checklist is a source/coverage guide, not proof each criterion was measured. See Compatibility_notes for replaced or unavailable fields.'],
+    ['data_freshness','Export time is not the last update of Google data. Current month and today are incomplete; conversion lag and reporting delays apply.'],
+    ['privacy','Assets can include business phone numbers/URLs. No caller numbers or submitted lead contact data are requested.']
+  ];
+  var readme=workbook ? ss.insertSheet(prefix+'README') : ss.getSheets()[0];
+  if (!workbook) readme.setName('README');
+  writeGrid_(readme,info);
+  var sectionUrl=ss.getUrl()+'#gid='+readme.getSheetId();
+  Logger.log('MONTH SECTION ['+range.month+']: '+sectionUrl);
+  if (onCreated) onCreated(sectionUrl);
+  var logSheet=ss.insertSheet(prefix+'Export_log');
+  var coverageSheet=ss.insertSheet(prefix+'Criteria_checklist');
+  var compatibilitySheet=ss.insertSheet(prefix+'Compatibility_notes');
+  writeGrid_(compatibilitySheet,[['report','previous_field_or_filter','replacement_or_handling','reason']].concat(
+    COMPATIBILITY_NOTES.map(function(row) { return row.map(cell_); })
+  ));
+  // Save log/checklist after each report so a hard timeout leaves useful evidence.
+  checkpoint_(state,logSheet,coverageSheet);
+  var interrupted = false;
+  try {
+    REPORT_DEFINITIONS.forEach(function(def,index) {
+      var end=CONFIG.REPORT_END || REPORT_DEFINITIONS.length;
+      if(index<CONFIG.REPORT_START || index>=end) {
+        state.outcomes[def.name]='NOT_REQUESTED'; return;
+      }
+      if(lowTime_()) {
+        state.outcomes[def.name]='NOT_RUN_TIME_LIMIT';
+        log_(state,def.name,'NOT_RUN_TIME_LIMIT',[],0,'Run again using REPORT_START='+index+'.');
+      } else {
+        runReport_(state,def);
+      }
+      checkpoint_(state,logSheet,coverageSheet);
+    });
+    readme.getRange(12,2).setValue('FINISHED \u2014 inspect Export_log for partial or unavailable reports');
+  } catch(e) {
+    interrupted = true;
+    readme.getRange(12,2).setValue('INTERRUPTED \u2014 incomplete export');
+    log_(state,'RUN','INTERRUPTED',[],0,String(e));
+  } finally {
+    checkpoint_(state,logSheet,coverageSheet);
+    readme.getRange(11,2).setValue(new Date().toISOString());
+    SpreadsheetApp.flush();
+    Logger.log('EXPORT SPREADSHEET: '+ss.getUrl());
+  }
+  var counts = {}, partial = false;
+  Object.keys(state.outcomes).forEach(function(name) {
+    var status = state.outcomes[name]; counts[status] = (counts[status] || 0) + 1;
+    if (['EXPORTED','NO_ROWS','NO_REFERENCED_LOCATIONS','NOT_REQUESTED'].indexOf(status) < 0) partial = true;
+  });
+  return {accountId:acct.getCustomerId(), accountName:acct.getName(), url:sectionUrl,
+    currency:acct.getCurrencyCode(), timeZone:acct.getTimeZone(), month:range.month, start:range.start, end:range.end,
+    status:interrupted?'INTERRUPTED':partial?'PARTIAL':'FINISHED_REQUESTED_REPORTS', reportStatusCounts:counts};
+}
+function validateConfig_() {
+  if (typeof CONFIG.INCLUDE_CURRENT_MONTH !== 'boolean') throw Error('INCLUDE_CURRENT_MONTH must be true or false.');
+  if (!Number.isInteger(CONFIG.MONTHS_TO_EXPORT) || CONFIG.MONTHS_TO_EXPORT < 1 || CONFIG.MONTHS_TO_EXPORT > 120) throw Error('MONTHS_TO_EXPORT must be an integer from 1 to 120.');
+  if (!Array.isArray(CONFIG.MANAGER_ACCOUNT_IDS)) throw Error('MANAGER_ACCOUNT_IDS must be an array.');
+  if(!!CONFIG.START_DATE !== !!CONFIG.END_DATE) throw Error('Set both dates or leave both empty.');
+  [CONFIG.START_DATE,CONFIG.END_DATE].forEach(function(s) {
+    if(!s) return;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s) || isNaN(Date.parse(s+'T00:00:00Z')) || new Date(s+'T00:00:00Z').toISOString().slice(0,10)!==s)
+      throw Error('Invalid YYYY-MM-DD date: '+s);
+  });
+  if(CONFIG.START_DATE>CONFIG.END_DATE) throw Error('Start date must be before end date.');
+  if(!Number.isInteger(CONFIG.MAX_ROWS_PER_REPORT) || CONFIG.MAX_ROWS_PER_REPORT<1) throw Error('Invalid row cap.');
+  if(CONFIG.MAX_TOTAL_CELLS<1000) throw Error('Cell budget too small.');
+}
+function dateRange_(tz) {
+  if(CONFIG.START_DATE) return {start:CONFIG.START_DATE,end:CONFIG.END_DATE};
+  var today=Utilities.formatDate(new Date(),tz,'yyyy-MM-dd');
+  var parts=today.split('-'), year=Number(parts[0]), month=Number(parts[1])-1;
+  if (CONFIG.INCLUDE_CURRENT_MONTH) return {
+    start:new Date(Date.UTC(year,month-CONFIG.MONTHS_TO_EXPORT+1,1)).toISOString().slice(0,10), end:today
+  };
+  return {start:new Date(Date.UTC(year,month-CONFIG.MONTHS_TO_EXPORT,1)).toISOString().slice(0,10),
+    end:new Date(Date.UTC(year,month,0)).toISOString().slice(0,10)};
+}
+function monthlyRanges_(tz) {
+  var full=dateRange_(tz), cursor=full.start, result=[];
+  while(cursor<=full.end) {
+    var parts=cursor.split('-');
+    var next=new Date(Date.UTC(Number(parts[0]),Number(parts[1]),1)).toISOString().slice(0,10);
+    var monthEnd=new Date(Date.parse(next+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+    result.push({month:cursor.slice(0,7),start:cursor,end:monthEnd<full.end?monthEnd:full.end});
+    cursor=next;
+  }
+  return result;
+}
+
+// ONE workbook per advertiser. Every month has its own prefixed group of tabs.
+function exportAccount_() {
+  validateConfig_();
+  var acct=AdsApp.currentAccount(), ranges=monthlyRanges_(acct.getTimeZone());
+  var stamp=new Date().toISOString();
+  var index=SpreadsheetApp.create('Adspilot export '+acct.getCustomerId()+' '+ranges[0].month+' to '+ranges[ranges.length-1].month+' '+stamp.replace(/[:.]/g,'-'));
+  Logger.log('EXPORT SPREADSHEET: '+index.getUrl());
+  Logger.log('MONTHLY EXPORT INDEX: '+index.getUrl());
+  var sharedBudget={used:0};
+  var sheet=index.getSheets()[0]; sheet.setName('Monthly_reports');
+  var header=['month','period_start','period_end','status','month_tabs_link','report_status_counts','details'];
+  var periods=ranges.map(function(range){return {month:range.month,start:range.start,end:range.end,status:'PENDING',url:'',reportStatusCounts:{},error:''};});
+  var info=index.insertSheet('README');
+  writeGrid_(info,[['key','value'],['account_id',cell_(acct.getCustomerId())],['account_name',cell_(acct.getName())],
+    ['currency',cell_(acct.getCurrencyCode())],['time_zone',cell_(acct.getTimeZone())],['exporter_version','1.6'],
+    ['scope','All months are in THIS workbook. Tabs are grouped with YYYY-MM_ prefixes. Monthly_reports links each month README.'],
+    ['settings','Current snapshot repeated in each workbook; not reconstructed historical settings.'],
+    ['completion','PENDING/RUNNING/NOT_RUN_TIME_LIMIT/ERROR/INTERRUPTED/PARTIAL require review or a rerun.'],
+    ['current_month','Includes today when enabled; today and recent conversions can be incomplete or delayed.'],
+    ['limits','Row cap applies per report; MAX_TOTAL_CELLS is a shared data-cell budget across all months. Execution time is also shared.'],
+    ['rerun','To rerun one month, set both START_DATE and END_DATE to that month; each rerun creates a new workbook.']]);
+  function updateIndex() {
+    writeGrid_(sheet,[header].concat(periods.map(function(v){return [v.month,v.start,v.end,v.status,v.url,
+      JSON.stringify(v.reportStatusCounts),v.error].map(cell_);})));
+    SpreadsheetApp.flush();
+  }
+  updateIndex();
+  periods.forEach(function(period,i) {
+    if(lowTime_()) {
+      period.status='NOT_RUN_TIME_LIMIT'; period.error='Time reserve reached; rerun using these exact dates.';
+      updateIndex(); return;
+    }
+    period.status='RUNNING';updateIndex();
+    try {
+      var result=exportPeriod_(ranges[i],function(url){period.url=url;updateIndex();},index,sharedBudget);
+      Object.keys(result).forEach(function(key){period[key]=result[key];});
+    } catch(e) {period.status='ERROR';period.error=String(e);Logger.log('MONTH EXPORT ERROR ['+period.month+']: '+String(e));}
+    updateIndex();
+  });
+  var counts={}, incomplete=false;
+  periods.forEach(function(period){
+    Object.keys(period.reportStatusCounts).forEach(function(status){counts[status]=(counts[status]||0)+period.reportStatusCounts[status];});
+    if(period.status!=='FINISHED_REQUESTED_REPORTS') incomplete=true;
+  });
+  Logger.log('MONTHLY EXPORT INDEX: '+index.getUrl());
+  return {accountId:acct.getCustomerId(),accountName:acct.getName(),currency:acct.getCurrencyCode(),timeZone:acct.getTimeZone(),
+    url:index.getUrl(),start:ranges[0].start,end:ranges[ranges.length-1].end,periods:periods,
+    status:incomplete?'PARTIAL':'FINISHED_REQUESTED_REPORTS',reportStatusCounts:counts};
+}
+
+function lowTime_() {
+  return AdsApp.getExecutionInfo().getRemainingTime()<CONFIG.MIN_SECONDS_REMAINING;
+}
+function runReport_(state,def) {
+  var fields=def.fields.filter(function(f){return def.keys.indexOf(f)<0;});
+  var all=def.keys.concat(fields), width=all.length;
+  var capacity=Math.floor((CONFIG.MAX_TOTAL_CELLS-state.cells)/width)-1;
+  if(capacity<1) {
+    state.outcomes[def.name]='NOT_RUN_CELL_LIMIT';
+    log_(state,def.name,'NOT_RUN_CELL_LIMIT',all,0,'Shared workbook data-cell budget exhausted; reduce date range or split REPORT_START/REPORT_END.'); return;
+  }
+  var cap=Math.min(CONFIG.MAX_ROWS_PER_REPORT,capacity);
+  var sheet=state.ss.insertSheet((state.tabPrefix || '')+def.name);
+  if(sheet.getMaxColumns()<width) sheet.insertColumnsAfter(sheet.getMaxColumns(),width-sheet.getMaxColumns());
+  var rows=new Map(), failures=[], successful=0, clipped=false, timeStopped=false;
+  var where=def.where || '';
+  if(def.name==='Location_names') {
+    var ids=Object.keys(state.locations);
+    if(!ids.length) {
+      writeGrid_(sheet,[all]); state.outcomes[def.name]='NO_REFERENCED_LOCATIONS';
+      log_(state,def.name,'NO_REFERENCED_LOCATIONS',all,0,'No location IDs returned from targeting.'); return;
+    }
+    where=where.replace('__LOCATION_IDS__',ids.join(','));
+  }
+  if(def.dated) {
+    var dateField = def.dateField || 'segments.date';
+    var first = state.range.start + (def.dateField ? ' 00:00:00' : '');
+    var last = state.range.end + (def.dateField ? ' 23:59:59' : '');
+    where=(where?'('+where+') AND ':'')+dateField+" BETWEEN '"+first+"' AND '"+last+"'";
+  }
+  function fetch(part) {
+    if(lowTime_()) {timeStopped=true; return;}
+    var selected=def.keys.concat(part);
+    var query='SELECT '+selected.join(', ')+' FROM '+def.resource+(where?' WHERE '+where:'')+' LIMIT '+(cap+1);
+    // Buffer each query before merging: failed queries must not leave partial rows.
+    var local=[];
+    try {
+      var it=AdsApp.search(query);
+      while(it.hasNext()) {
+        if(local.length%500===0 && lowTime_()) {timeStopped=true; return;}
+        var r=it.next(); local.push(selected.map(function(f){return valueAt_(r,f);}));
+      }
+    } catch(e) {
+      var message=String(e);
+      // Split only query/field compatibility failures, never service/quota/auth errors.
+      if(part.length>1 && /UNRECOGNIZED_FIELD|unrecognized field|PROHIBITED|INCOMPATIBLE|INVALID_FIELD|UNSUPPORTED|INVALID_ARGUMENT|not selectable|not supported|not recognized|cannot be selected/i.test(message)) {
+        var mid=Math.floor(part.length/2); fetch(part.slice(0,mid)); fetch(part.slice(mid)); return;
+      }
+      failures.push({fields:part,message:message});
+      log_(state,def.name,'QUERY_FAILED',selected,0,message+' | GAQL: '+query); return;
+    }
+    successful++;
+    if(local.length>cap) {clipped=true; local=local.slice(0,cap);}
+    local.forEach(function(values) {
+      var key=JSON.stringify(values.slice(0,def.keys.length));
+      if(!rows.has(key) && rows.size>=cap) {clipped=true; return;}
+      var merged=rows.get(key) || {};
+      selected.forEach(function(f,j){merged[f]=values[j];});
+      rows.set(key,merged);
+    });
+  }
+  fetch(fields);
+  var grid=[all];
+  rows.forEach(function(row) {
+    grid.push(all.map(function(f){
+      var val=row[f];
+      if(/\.location\.geo_target_constant$/.test(f) && typeof val==='string') {
+        var id=val.split('/').pop(); if(/^\d+$/.test(id)) state.locations[id]=true;
+      }
+      return cell_(val);
+    }));
+  });
+  writeGrid_(sheet,grid); state.cells+=grid.length*width;
+  if (state.sharedBudget) state.sharedBudget.used=state.cells;
+  var status=timeStopped?'PARTIAL_TIME_LIMIT':clipped?'PARTIAL_ROW_LIMIT':failures.length?(successful?'PARTIAL_FIELDS':'UNAVAILABLE'):(rows.size?'EXPORTED':'NO_ROWS');
+  state.outcomes[def.name]=status;
+  log_(state,def.name,status,all,rows.size,clipped?'Row/cell cap reached; shorten dates or increase cap.':timeStopped?'Not all queries completed.':failures.length?'See QUERY_FAILED entries. Blank failed fields are not zero.':'No rows does not establish zero activity or tracking health.');
+}
+function valueAt_(row,path) {
+  return path.split('.').reduce(function(v,key) {
+    if(v===null || v===undefined) return null;
+    var camel=key.replace(/_([a-z])/g,function(_,c){return c.toUpperCase();});
+    return v[camel]===undefined?null:v[camel];
+  },row);
+}
+function cell_(v) {
+  if(v===null || v===undefined) return '';
+  var s=typeof v==='object'?JSON.stringify(v):String(v);
+  // Keep API identifiers as text, and prevent strings becoming spreadsheet formulas.
+  // The text prefix is Sheets syntax, not part of the underlying CSV value.
+  if(s.length>45000) throw Error('A field exceeds 45000 characters; export interrupted to avoid silent truncation.');
+  return "'"+s;
+}
+function writeGrid_(sheet,grid) {
+  if(!grid.length) return;
+  var w=grid[0].length;
+  if(sheet.getMaxColumns()<w) sheet.insertColumnsAfter(sheet.getMaxColumns(),w-sheet.getMaxColumns());
+  if(sheet.getMaxRows()<grid.length) sheet.insertRowsAfter(sheet.getMaxRows(),grid.length-sheet.getMaxRows());
+  for(var i=0;i<grid.length;i+=250) {
+    var chunk=grid.slice(i,i+250);
+    sheet.getRange(i+1,1,chunk.length,w).setValues(chunk);
+  }
+  sheet.setFrozenRows(1);
+  sheet.getRange(1,1,1,w).setFontWeight('bold').setBackground('#e8f0fe');
+  // Trim unused grid space, avoiding Sheets' global cell limit on many tabs.
+  if(sheet.getMaxRows()>Math.max(grid.length,2)) sheet.deleteRows(Math.max(grid.length,2)+1,sheet.getMaxRows()-Math.max(grid.length,2));
+  if(sheet.getMaxColumns()>w) sheet.deleteColumns(w+1,sheet.getMaxColumns()-w);
+}
+function log_(state,name,status,fields,count,message) {
+  state.logs.push([new Date().toISOString(),name,status,String(count),fields.join(', '),message]);
+}
+function coverage_(item) {
+  var n=parseInt(item.section,10), c=item.criterion.toLowerCase();
+  var defaults={
+    1:['Campaign_setup Account Ads Shopping_products','PARTIAL','Recorded configuration/ad content; business service and intended goal may need manual input.'],
+    2:['Campaign_setup Ad_groups Conversion_actions Campaign_goals Goal_config Ads Campaign_targeting','CONDITIONAL','Current settings only; availability varies by campaign.'],
+    3:['Campaign_targeting Ad_group_targeting Audiences User_lists Custom_audiences Asset_group_signals','CONDITIONAL','Configured targeting/signals; not proof of actual audience identity or behavior.'],
+    4:['Keywords Ad_group_targeting Campaign_targeting Shared_negatives Shared_set_links Search_terms','CONDITIONAL','Includes eligible direct/shared negatives; privacy-limited search terms; campaign support varies.'],
+    5:['Ads Assets Campaign_asset_links Ad_group_asset_links Customer_asset_links Asset_groups Asset_group_links Shopping_products','PARTIAL','Creative text and asset URLs/IDs; image/video files are not downloaded. No inferred offer/service labels.'],
+    6:['Campaign_totals Campaign_daily Delivery_hour Delivery_device Delivery_network Visibility Geographic_results User_locations Audience_results Placements','CONDITIONAL','Separate grains; do not sum overlapping reports. Reach/frequency/viewability are format-dependent.'],
+    7:['Campaign_totals Click_types Engagement_video','PARTIAL','Google Ads clicks/interactions and eligible engagements. No universal social-platform metrics.'],
+    8:['Engagement_video Ad_results','CONDITIONAL','Video fields depend on format and Scripts API version. View definitions differ; quartiles are rates, not exact counts.'],
+    9:['Landing_pages Expanded_landing_pages Ads Assets Results_by_action','PARTIAL','Landing-page report is click/URL performance, not measured page views. No fresh site audit. Website funnel events only if tracked/imported as conversions.'],
+    10:['Results_by_action Campaign_totals Conversion_actions Conversion_lag Conversion_attribution','CONDITIONAL','Tracked/attributed conversions only. Lead definitions must be mapped by conversion action; no automatic lead total.'],
+    11:['Calls Phone_metrics Click_types Conversion_actions Results_by_action','PARTIAL','Supported Google-tracked calls only. Duration threshold is not a lead-quality judgment.'],
+    12:['Results_by_action Conversion_actions','NEEDS_CRM_OR_IMPORTED_CONVERSIONS','Only attributable outcomes already tracked/imported can appear. No CRM records or customer-level funnel joins.'],
+    13:['Campaign_totals Results_by_action Conversion_actions','DERIVABLE_IF_VALID_VALUES','ROAS = conversions_value / (cost_micros / 1000000). Other cost/outcome ratios require mapped business outcomes; use matching period/scope, do not mix all_conversions values with primary conversions.'],
+    14:['Account Conversion_actions Ads Export_log','PARTIAL','Settings/report evidence only; cannot verify complete installation, deduplication, true last update, missing events, or classify each result as modeled/observed.']
+  };
+  var d=defaults[n] || ['','MANUAL_REVIEW',''];
+  d=d.slice();
+  if(/lookalike|behaviours/.test(c)) d=['Audiences Custom_audiences Asset_group_signals','NOT_UNIVERSAL','No universal Google Ads lookalike/behavior field; legacy similar audiences are not assumed available. Review campaign-specific settings manually.'];
+  if(/outbound|saves|profile \/ page|followers/.test(c)) d=['Engagement_video','NOT_UNIVERSAL','No direct equivalent guaranteed. Legacy earned YouTube fields were rejected by this runtime and are not queried; see Compatibility_notes. These are not universal social-platform metrics.'];
+  if(/form length/.test(c)) d=['Assets','PARTIAL','Google-hosted lead-form asset fields where available. Website form length/required fields need a website audit.'];
+  if(/form starts|form completion|form abandonment|booking starts|drop-off|messaging conversations/.test(c)) d=['Results_by_action','NEEDS_ANALYTICS_OR_TRACKED_EVENTS','Only events already configured/imported as conversions; cannot reconstruct an untracked website/messaging funnel.'];
+  if(/qualified calls|bookings from calls|sales \/ completed|connected calls/.test(c)) d=['Calls Results_by_action','NEEDS_TRACKING_OR_CRM','Received call status is not proof of a human conversation or a qualified lead/booking/sale.'];
+  return d;
+}
+function checkpoint_(state,logSheet,coverageSheet) {
+  writeGrid_(logSheet,[['timestamp_utc','report','status','row_count','fields','details']].concat(state.logs.map(function(r){return r.map(cell_);})));
+  var grid=[['section','criterion_from_document','coverage_type','relevant_reports','report_statuses','limitations_or_requirement']];
+  CRITERIA.forEach(function(item) {
+    var d=coverage_(item);
+    var statuses=d[0].split(' ').filter(Boolean).map(function(name){return name+':'+(state.outcomes[name] || 'PENDING');}).join('; ');
+    var tabs=d[0].split(' ').filter(Boolean).map(function(name){return (state.tabPrefix || '')+name;}).join(' ');
+    grid.push([item.section,item.criterion,d[1],tabs,statuses,d[2]].map(cell_));
+  });
+  writeGrid_(coverageSheet,grid);
+}

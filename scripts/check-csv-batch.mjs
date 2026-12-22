@@ -1,0 +1,24 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const node={innerHTML:'',value:'',textContent:'',style:{},setAttribute(){},insertAdjacentHTML(){},querySelector(){return node},querySelectorAll(){return []}};
+const ctx={document:{querySelector(){return node},querySelectorAll(){return []}},window:{scrollTo(){}},location:{search:''},URLSearchParams,TextEncoder,crypto,structuredClone,console,setTimeout,clearTimeout,sessionStorage:{getItem(){return null},setItem(){}},fetch:async()=>({ok:false})};vm.createContext(ctx);for(const file of ['catalogue.js','schema.js','audit-core.js','app.js','step5.js','audit-ui.js','customer-ui.js','auth-ui.js','pending-audit.js','csv-batch.js'])vm.runInContext(fs.readFileSync('src/'+file,'utf8'),ctx);const run=code=>vm.runInContext(code,ctx);
+function build(...texts){ctx.files=texts.map((text,i)=>({name:`part${i}.csv`,text}));return run('CSVBatch.build(files)')}
+function read(batch){ctx.batch=batch;return run('readAdCSV(batch.csv)')}
+const campaign='Campaign ID,Campaign name,Cost\nC1,Drain calls,9999';
+const ads='Ad ID,Ad name,Impressions,Clicks,Cost,Conversions,Report start date,Report end date\nA1,Drain one,100,10,5,0,2026-11-01,2026-11-30\nA2,Drain two,200,20,8,,2026-11-01,2026-11-30';
+let batch=build(campaign,ads),parsed=read(batch);assert.equal(parsed.rows.length,2);assert.equal(parsed.rows[0].campaignId,'C1');assert.equal(parsed.rows[0].cost,5);assert.equal(parsed.rows[0].conversions,0);assert.equal(parsed.rows[1].conversions,null);
+assert.throws(()=>build(ads),/Campaign ID/);assert.throws(()=>build(campaign),/Ad ID/);assert.throws(()=>build('Campaign ID\nC1\nC2',ads),/ambiguous/);
+parsed=read(build('Campaign ID,Ad group ID\nC1,G1\nC2,G2','Ad ID,Ad group ID,Cost\nA1,G1,1\nA2,G2,2'));assert.equal(parsed.rows[1].campaignId,'C2');assert.equal(parsed.rows[0].cost,1);
+const base='Campaign ID,Ad ID,Report start date,Report end date,Cost\nC1,A1,2026-11-01,2026-11-30,5';
+parsed=read(build(base,base,'Ad ID,Clicks\nA1,10'));assert.equal(parsed.rows[0].cost,5);assert.equal(parsed.rows[0].clicks,10);assert.equal(parsed.rows[0].details.length,1);
+assert.throws(()=>build(base,base.replace(',5',',6')),/Conflicting cost/);
+assert.throws(()=>build(base+',x','Campaign ID,Ad ID,Cost,Account currency\nC1,A1,5,EUR','Campaign ID,Ad ID,Cost,Account currency\nC1,A1,5,USD'),/currency/);
+parsed=read(build(base,base.replaceAll('2026-11','2026-10')));assert.equal(parsed.rows[0].details.length,2);assert.equal(parsed.rows[0].cost,10);
+parsed=read(build(campaign,'Asset Group ID,Asset Group name,Cost\nAG1,Roof services,12'));assert.equal(parsed.rows[0].entityType,'asset_group');assert.equal(parsed.rows[0].assetGroupId,'AG1');
+parsed=read(build('Campaign ID,Ad ID,Ad name\nC1,A1,Unique name','Ad name,Clicks,Cost\nUnique name,2,1'));assert.equal(parsed.rows[0].clicks,2);assert.equal(parsed.rows[0].cost,1);
+assert.throws(()=>build('Campaign ID,Ad ID,Ad name\nC1,A1,Same\nC1,A2,Same','Ad name,Clicks\nSame,3'),/ambiguous/);
+assert.throws(()=>build('Campaign ID,Ad ID,Account ID\nC1,A1,123\nC1,A1,456','Campaign ID,Ad ID,Cost\nC1,A1,5'),/Account identity is ambiguous/);
+parsed=read(build('campaign.id,ad_group_ad.ad.id,metrics.cost_micros\nC1,A1,5000000'));assert.equal(parsed.rows[0].cost,5);
+run('start();s.step=4;chooseImportMethod("csv")');assert.match(run('step5HTML()'),/multiple onchange="uploadCSVFiles/);run("s.auditContext={platform:'Meta Ads'}");assert.match(run('step5HTML()'),/multiple onchange="uploadCSVFiles/);
+ctx.batchData=build(campaign,ads);run('start();s.step=4;accountMode="multiple";accountCount=2');await run('customerCSVUpload({name:"batch.csv",text:async()=>batchData.csv})');run('selectImportEntry(0);confirmImportedAd()');assert.equal(run('s.selected.length'),1);await run('customerCSVUpload({name:"batch.csv",text:async()=>batchData.csv})');assert(run('registeredAdKeys().has(adIdentity(pendingImport.rows[0]))'));run('selectImportEntry(1);confirmImportedAd()');assert.equal(run('s.selected.length'),2);assert.equal(run('s.rows[s.selected[0]].campaignId'),run('s.rows[s.selected[1]].campaignId'));
+run('start();s.step=4;var preserved=[];var synced=0;preserveCustomerFile=async(f,o)=>{preserved.push({name:f.name,options:o});return f.name};syncCustomerFiles=async()=>{synced++}');ctx.uploads=[{name:'campaign.csv',text:async()=>campaign},{name:'ads.csv',text:async()=>ads}];await run('uploadCSVFiles(uploads)');assert.equal(run('preserved.length'),2);assert.equal(run('pendingUploadIds.length'),2);assert.equal(run('synced'),1);assert.equal(run('step5Busy'),false);assert.equal(run('pendingImport.rows.length'),2);assert.equal(run('preserved[0].options.track'),false);
+console.log('Passed CSV batches: separate identifiers, explicit joins, ambiguity errors, missing vs zero, deduplicated/complementary rows, months, PMax, same-campaign selection, multiple file inputs and original-file preservation.');

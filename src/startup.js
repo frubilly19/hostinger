@@ -1,0 +1,1 @@
+(async()=>{if(await handleAuthCallback())return;const query=new URLSearchParams(location.search);if(query.get('account')==='1'){await legacyPendingAudit();await openCustomerAccount();return}if(query.get('report')==='1'){await legacyPendingAudit();if(!await resumePendingAudit({fromReport:true,includeComplete:true}))showAuditAccessGate();return}home()})();

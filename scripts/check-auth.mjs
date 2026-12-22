@@ -1,0 +1,30 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const {default:worker}=await import('../dist/server/index.js?auth='+Date.now());
+const env={SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture-publishable',ADPILOT_ADMIN_EMAIL:'owner@example.com'};
+const id='11111111-2222-4333-8444-555555555555',verified={id,email:'owner@example.com',email_confirmed_at:'2026-12-20T00:00:00Z',is_anonymous:false};let issued='valid-access',lastBody,seen=[];
+const originalFetch=globalThis.fetch;globalThis.fetch=async(url,options={})=>{assert(url.startsWith('https://fixture.supabase.co/auth/v1/'));assert.equal(options.headers.apikey,'fixture-publishable');seen.push({url,method:options.method});const body=options.body?JSON.parse(options.body):null;lastBody=body;
+if(url.endsWith('/user')&&options.method==='GET')return options.headers.Authorization==='Bearer '+issued?Response.json(verified):Response.json({error:'Invalid token'},{status:401});
+if(url.endsWith('/user')&&options.method==='PUT')return Response.json(verified);
+if(url.includes('grant_type=password'))return body.password==='fixture-incorrect'?Response.json({error:'invalid credentials'},{status:400}):Response.json({access_token:issued,refresh_token:'valid-refresh',expires_in:3600,user:verified});
+if(url.includes('grant_type=refresh_token')){if(!['valid-refresh','rotated-refresh'].includes(body.refresh_token))return Response.json({error:'invalid'},{status:400});issued='refreshed-access';return Response.json({access_token:issued,refresh_token:'rotated-refresh',expires_in:3600,user:verified})}
+if(url.includes('/signup'))return Response.json({user:{...verified,email_confirmed_at:null},session:null});if(url.includes('/recover'))return Response.json({});if(url.includes('/logout'))return new Response(null,{status:204});throw Error('Unexpected auth request')};
+function req(path,body,cookies='',origin='https://app.test',headers={}){return new Request('https://app.test'+path,{method:body?'POST':'GET',headers:{...headers,...(body?{'Content-Type':'application/json',Origin:origin}:{}),...(cookies?{Cookie:cookies}:{})},...(body?{body:JSON.stringify(body)}:{})})}
+const accessCookie=()=> '__Host-adpilot_access='+issued;const run=(path,body,cookie,origin,headers)=>worker.fetch(req(path,body,cookie,origin,headers),env);
+let r=await run('/api/auth/config');assert.equal((await r.json()).enabled,true);
+r=await run('/api/report-access',null,'',undefined,{'oai-authenticated-user-id':'forged-host-user','oai-authenticated-user-email':'owner@example.com'});assert.equal(r.status,401,'hosted identity cannot bypass independent authentication');
+r=await run('/api/auth/login',{email:'owner@example.com',password:'fixture-password'},'', 'https://evil.test');assert.equal(r.status,403);
+r=await run('/api/auth/login',{email:'owner@example.com',password:'short'});assert.equal(r.status,400);
+r=await run('/api/auth/login',{email:'owner@example.com',password:'fixture-incorrect'});assert.equal(r.status,401);
+r=await run('/api/auth/login',{email:'owner@example.com',password:'fixture-password'});assert.equal(r.status,200);assert.deepEqual(await r.json(),{signedIn:true});const cookies=r.headers.getSetCookie();assert.equal(cookies.length,2);for(const cookie of cookies){assert.match(cookie,/Secure/);assert.match(cookie,/HttpOnly/);assert.match(cookie,/Path=\//)}assert(!cookies.some(c=>c.includes('Domain=')));
+r=await run('/api/report-access',null,accessCookie());assert.equal(r.status,200);
+const confirmed=verified.email_confirmed_at;verified.email_confirmed_at=null;r=await run('/api/report-access',null,accessCookie());assert.equal(r.status,401,'unverified emails cannot own accounts or become administrators');r=await run('/api/auth/login',{email:'owner@example.com',password:'fixture-password'});assert.equal(r.status,401);verified.email_confirmed_at=confirmed;
+r=await run('/api/report-access',null,'__Host-adpilot_access=expired; __Host-adpilot_refresh=valid-refresh');assert.equal(r.status,200);assert(r.headers.getSetCookie().some(c=>c.includes('refreshed-access')));
+r=await run('/api/report-access',null,'__Host-adpilot_refresh=invalid');assert.equal(r.status,401);assert(r.headers.getSetCookie().every(c=>c.includes('Max-Age=0')));
+r=await run('/api/auth/signup',{email:'new@example.com',password:'fixture-password'});assert.equal(r.status,202);assert.equal(r.headers.getSetCookie().length,0);assert(seen.some(x=>x.url.includes('redirect_to=https%3A%2F%2Fapp.test%2F%3Fauth%3Dconfirm')));
+r=await run('/api/auth/recover',{email:'unknown@example.com'});assert.equal(r.status,202);assert.match((await r.json()).message,/If an account exists/);
+r=await run('/api/auth/session',{access_token:'forged',refresh_token:'bad'});assert.equal(r.status,401);
+r=await run('/api/auth/session',{access_token:issued,refresh_token:'valid-refresh'});assert.equal(r.status,200);assert.equal(r.headers.getSetCookie().length,2);
+r=await run('/api/auth/password',{password:'replacement-password'});assert.equal(r.status,401);r=await run('/api/auth/password',{password:'replacement-password'},accessCookie());assert.equal(r.status,200);
+r=await run('/api/auth/logout',{},accessCookie());assert.equal(r.status,200);assert(r.headers.getSetCookie().every(c=>c.includes('Max-Age=0')));
+assert(!JSON.stringify(seen).includes('fixture-password'));globalThis.fetch=originalFetch;
+console.log('Passed independent auth: server verification, email confirmation, hosted-header rejection, CSRF, secure HttpOnly cookies, refresh, signup/recovery redirects, invalid tokens, password updates and logout.');

@@ -1,0 +1,2321 @@
+[
+  {
+    "criterionId": "c001",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c002",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c003",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c004",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c005",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c006",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c007",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c008",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c009",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c010",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c011",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c012",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c013",
+    "sources": [
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Manual confirmation required; never inferred from aggregate metrics."
+  },
+  {
+    "criterionId": "c014",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c015",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c016",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c017",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c018",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c019",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c020",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c021",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c022",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c023",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c024",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c025",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c026",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c027",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c028",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c029",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c030",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c031",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c032",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c033",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c034",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c035",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c036",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c037",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c038",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c039",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c040",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c041",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c042",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Not assumed available for this platform; manual evidence only",
+      "Meta Ads": "Not assumed available for this platform; manual evidence only",
+      "TikTok Ads": "Not assumed available for this platform; manual evidence only"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c043",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c044",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c045",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c046",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c047",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c048",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c049",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c050",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Search campaigns only; actual field/evidence required",
+      "Meta Ads": "Not assumed available; native search-keyword checks not applicable",
+      "TikTok Ads": "Only supported search products with actual evidence; not assumed"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c051",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c052",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c053",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c054",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c055",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c056",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c057",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c058",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c059",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c060",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c061",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c062",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c063",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c064",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c065",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c066",
+    "sources": [
+      "Platform configuration export where supported",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires the exact field in the selected platform export. Current configuration cannot establish historical settings."
+  },
+  {
+    "criterionId": "c067",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c068",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c069",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c070",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c071",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c072",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c073",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c074",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c075",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c076",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c077",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c078",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c079",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c080",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c081",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c082",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c083",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c084",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c085",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c086",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c087",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c088",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c089",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c090",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c091",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c092",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c093",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c094",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c095",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c096",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c097",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c098",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c099",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c100",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c101",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c102",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c103",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c104",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c105",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c106",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c107",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c108",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c109",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c110",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c111",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c112",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c113",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c114",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c115",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c116",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c117",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c118",
+    "sources": [
+      "Website analytics",
+      "Client input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Website/session evidence requires analytics; platform clicks do not establish sessions or usability."
+  },
+  {
+    "criterionId": "c119",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c120",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c121",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c122",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c123",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c124",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c125",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c126",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c127",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c128",
+    "sources": [
+      "Platform performance export where supported"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Only assess if supplied at the selected entity level with matching definitions and dates."
+  },
+  {
+    "criterionId": "c129",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c130",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c131",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c132",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c133",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c134",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c135",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c136",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c137",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c138",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c139",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c140",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c141",
+    "sources": [
+      "Call tracking",
+      "CRM"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Phone-button clicks do not establish received, answered or qualified calls."
+  },
+  {
+    "criterionId": "c142",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c143",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c144",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c145",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c146",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c147",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c148",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c149",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c150",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c151",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c152",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c153",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c154",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c155",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c156",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c157",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c158",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c159",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c160",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c161",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c162",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c163",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c164",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c165",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c166",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c167",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c168",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c169",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c170",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c171",
+    "sources": [
+      "CRM",
+      "Client financial input"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Use only matched outcomes; platform conversion value is not verified profit or lifetime value."
+  },
+  {
+    "criterionId": "c172",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c173",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c174",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c175",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c176",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c177",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c178",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c179",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c180",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c181",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  },
+  {
+    "criterionId": "c182",
+    "sources": [
+      "Client verification",
+      "Platform diagnostics where supported",
+      "CRM reconciliation"
+    ],
+    "platforms": {
+      "Google Ads": "Conditional: actual field/evidence required",
+      "Meta Ads": "Conditional: actual field/evidence required",
+      "TikTok Ads": "Conditional: actual field/evidence required"
+    },
+    "note": "Requires direct verification of the named tracking/reliability check."
+  }
+]

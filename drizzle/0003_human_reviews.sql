@@ -1,0 +1,1 @@
+CREATE TABLE human_reviews (id TEXT PRIMARY KEY, audit_id TEXT NOT NULL, report_index INTEGER NOT NULL, user_id TEXT NOT NULL, created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'requested', UNIQUE(audit_id,report_index,user_id));

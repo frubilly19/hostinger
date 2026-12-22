@@ -1,0 +1,1099 @@
+{
+  "source": "ad criterias(1).docx",
+  "sourceId": "libfile_dfbde36872308191af776cb4189e3af2",
+  "sha256": "17e9e104886652dbaaeb5e949f7fdf7ccbe6ff82f21e6848d449935123408dbf",
+  "criteria": [
+    {
+      "id": "c001",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Industry"
+    },
+    {
+      "id": "c002",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Specific product or service"
+    },
+    {
+      "id": "c003",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Company\u2019s business goal"
+    },
+    {
+      "id": "c004",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Desired customer action"
+    },
+    {
+      "id": "c005",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Definition of a qualified lead"
+    },
+    {
+      "id": "c006",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Target number of results"
+    },
+    {
+      "id": "c007",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Target cost per result"
+    },
+    {
+      "id": "c008",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Target customer profile"
+    },
+    {
+      "id": "c009",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Service area"
+    },
+    {
+      "id": "c010",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Platform"
+    },
+    {
+      "id": "c011",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Channel / campaign type"
+    },
+    {
+      "id": "c012",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Campaign, ad group / ad set and ad identifiers"
+    },
+    {
+      "id": "c013",
+      "section": 1,
+      "sectionTitle": "1. Business and campaign information",
+      "name": "Reporting period, account currency and time zone"
+    },
+    {
+      "id": "c014",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Selected campaign objective"
+    },
+    {
+      "id": "c015",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Conversion location: website, phone, form, messaging, app or store"
+    },
+    {
+      "id": "c016",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Selected conversion action"
+    },
+    {
+      "id": "c017",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Primary and secondary conversion actions, where supported"
+    },
+    {
+      "id": "c018",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Selected optimization event / performance goal"
+    },
+    {
+      "id": "c019",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Campaign and ad delivery status"
+    },
+    {
+      "id": "c020",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Start and end dates"
+    },
+    {
+      "id": "c021",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Ad schedule"
+    },
+    {
+      "id": "c022",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Budget"
+    },
+    {
+      "id": "c023",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Bidding strategy"
+    },
+    {
+      "id": "c024",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Bid, cost or return targets, where applicable"
+    },
+    {
+      "id": "c025",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Placement and network settings"
+    },
+    {
+      "id": "c026",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Device settings"
+    },
+    {
+      "id": "c027",
+      "section": 2,
+      "sectionTitle": "2. Campaign setup",
+      "name": "Attribution settings"
+    },
+    {
+      "id": "c028",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Target locations and excluded locations"
+    },
+    {
+      "id": "c029",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Location targeting settings, where available"
+    },
+    {
+      "id": "c030",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Age"
+    },
+    {
+      "id": "c031",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Gender, where available"
+    },
+    {
+      "id": "c032",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Language"
+    },
+    {
+      "id": "c033",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Interests"
+    },
+    {
+      "id": "c034",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Behaviours"
+    },
+    {
+      "id": "c035",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Audience segments"
+    },
+    {
+      "id": "c036",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Custom / customer-list audiences"
+    },
+    {
+      "id": "c037",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Remarketing audiences"
+    },
+    {
+      "id": "c038",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Lookalike or similar audience options, where supported"
+    },
+    {
+      "id": "c039",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Audience exclusions"
+    },
+    {
+      "id": "c040",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Automated audience expansion settings"
+    },
+    {
+      "id": "c041",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Estimated audience size, where available"
+    },
+    {
+      "id": "c042",
+      "section": 3,
+      "sectionTitle": "3. Audience and targeting",
+      "name": "Professional targeting: job title, function, seniority, company, company size and industry, where supported"
+    },
+    {
+      "id": "c043",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Target keywords"
+    },
+    {
+      "id": "c044",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Keyword match types"
+    },
+    {
+      "id": "c045",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Negative keywords"
+    },
+    {
+      "id": "c046",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Actual search terms, where reported"
+    },
+    {
+      "id": "c047",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Search intent"
+    },
+    {
+      "id": "c048",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Keyword status"
+    },
+    {
+      "id": "c049",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Keyword-level results"
+    },
+    {
+      "id": "c050",
+      "section": 4,
+      "sectionTitle": "4. Keywords and search targeting",
+      "name": "Keyword diagnostic scores, where available"
+    },
+    {
+      "id": "c051",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Ad format"
+    },
+    {
+      "id": "c052",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Headline"
+    },
+    {
+      "id": "c053",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Description / primary text"
+    },
+    {
+      "id": "c054",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Image"
+    },
+    {
+      "id": "c055",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Video"
+    },
+    {
+      "id": "c056",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Opening hook"
+    },
+    {
+      "id": "c057",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Product or service shown"
+    },
+    {
+      "id": "c058",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Customer problem addressed"
+    },
+    {
+      "id": "c059",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Offer"
+    },
+    {
+      "id": "c060",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Price or promotion"
+    },
+    {
+      "id": "c061",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Benefits"
+    },
+    {
+      "id": "c062",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Trust signals / supporting evidence"
+    },
+    {
+      "id": "c063",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Call to action"
+    },
+    {
+      "id": "c064",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Display URL and destination URL"
+    },
+    {
+      "id": "c065",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Additional assets: call assets, sitelinks, lead forms, etc"
+    },
+    {
+      "id": "c066",
+      "section": 5,
+      "sectionTitle": "5. Ad message and creative",
+      "name": "Consistency between the creative, message, offer and destination"
+    },
+    {
+      "id": "c067",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Impressions"
+    },
+    {
+      "id": "c068",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Reach / unique reach, where available"
+    },
+    {
+      "id": "c069",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Frequency, where available"
+    },
+    {
+      "id": "c070",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Spend"
+    },
+    {
+      "id": "c071",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "CPM: cost per 1,000 impressions"
+    },
+    {
+      "id": "c072",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Delivery by day and hour"
+    },
+    {
+      "id": "c073",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Delivery by location"
+    },
+    {
+      "id": "c074",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Delivery by audience segment"
+    },
+    {
+      "id": "c075",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Delivery by placement / network"
+    },
+    {
+      "id": "c076",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Delivery by device"
+    },
+    {
+      "id": "c077",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Impression share and lost impression share, where applicable"
+    },
+    {
+      "id": "c078",
+      "section": 6,
+      "sectionTitle": "6. Delivery and visibility metrics",
+      "name": "Viewable impressions and viewability rate, where applicable"
+    },
+    {
+      "id": "c079",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Clicks / interactions"
+    },
+    {
+      "id": "c080",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Link clicks"
+    },
+    {
+      "id": "c081",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Outbound clicks, where available"
+    },
+    {
+      "id": "c082",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Unique clicks, where available"
+    },
+    {
+      "id": "c083",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Click-through rate: CTR"
+    },
+    {
+      "id": "c084",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Cost per click: CPC"
+    },
+    {
+      "id": "c085",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Reactions / likes"
+    },
+    {
+      "id": "c086",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Comments"
+    },
+    {
+      "id": "c087",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Shares"
+    },
+    {
+      "id": "c088",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Saves"
+    },
+    {
+      "id": "c089",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Profile / page visits"
+    },
+    {
+      "id": "c090",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Followers gained"
+    },
+    {
+      "id": "c091",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Engagement rate"
+    },
+    {
+      "id": "c092",
+      "section": 7,
+      "sectionTitle": "7. Click and engagement metrics",
+      "name": "Cost per engagement"
+    },
+    {
+      "id": "c093",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Video starts / plays"
+    },
+    {
+      "id": "c094",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Video views, using the platform\u2019s definition"
+    },
+    {
+      "id": "c095",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "View rate"
+    },
+    {
+      "id": "c096",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Average watch time"
+    },
+    {
+      "id": "c097",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Total watch time"
+    },
+    {
+      "id": "c098",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Views at 25%, 50%, 75% and completion"
+    },
+    {
+      "id": "c099",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Video completion rate"
+    },
+    {
+      "id": "c100",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Cost per video view"
+    },
+    {
+      "id": "c101",
+      "section": 8,
+      "sectionTitle": "8. Video metrics",
+      "name": "Clicks and conversions associated with the video"
+    },
+    {
+      "id": "c102",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Landing page views"
+    },
+    {
+      "id": "c103",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Website sessions"
+    },
+    {
+      "id": "c104",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Page loading speed"
+    },
+    {
+      "id": "c105",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Mobile usability"
+    },
+    {
+      "id": "c106",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Destination / link errors"
+    },
+    {
+      "id": "c107",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Message consistency with the ad"
+    },
+    {
+      "id": "c108",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Visibility of the intended action"
+    },
+    {
+      "id": "c109",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Form length and required fields"
+    },
+    {
+      "id": "c110",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Form starts"
+    },
+    {
+      "id": "c111",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Form submissions"
+    },
+    {
+      "id": "c112",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Form completion rate"
+    },
+    {
+      "id": "c113",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Form abandonment"
+    },
+    {
+      "id": "c114",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Phone-button clicks"
+    },
+    {
+      "id": "c115",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Booking starts and completions"
+    },
+    {
+      "id": "c116",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Messaging conversations started"
+    },
+    {
+      "id": "c117",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Engaged sessions / engagement rate"
+    },
+    {
+      "id": "c118",
+      "section": 9,
+      "sectionTitle": "9. Destination and conversion experience",
+      "name": "Drop-off between steps"
+    },
+    {
+      "id": "c119",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Total conversions, separated by action"
+    },
+    {
+      "id": "c120",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Total leads"
+    },
+    {
+      "id": "c121",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Unique leads"
+    },
+    {
+      "id": "c122",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Leads by source: calls, forms, messages, bookings, etc"
+    },
+    {
+      "id": "c123",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Conversion rate, with the denominator recorded"
+    },
+    {
+      "id": "c124",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Cost per conversion"
+    },
+    {
+      "id": "c125",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Cost per lead"
+    },
+    {
+      "id": "c126",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Conversion value"
+    },
+    {
+      "id": "c127",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Time from ad interaction to conversion"
+    },
+    {
+      "id": "c128",
+      "section": 10,
+      "sectionTitle": "10. Lead and conversion results",
+      "name": "Click-through versus view-through conversions, where reported"
+    },
+    {
+      "id": "c129",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Call-button clicks"
+    },
+    {
+      "id": "c130",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Actual calls received"
+    },
+    {
+      "id": "c131",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Unique callers"
+    },
+    {
+      "id": "c132",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Answered calls"
+    },
+    {
+      "id": "c133",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Missed calls"
+    },
+    {
+      "id": "c134",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Connected calls"
+    },
+    {
+      "id": "c135",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Call duration"
+    },
+    {
+      "id": "c136",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Calls meeting a duration threshold"
+    },
+    {
+      "id": "c137",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Qualified calls"
+    },
+    {
+      "id": "c138",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Bookings from calls"
+    },
+    {
+      "id": "c139",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Sales / completed jobs from calls"
+    },
+    {
+      "id": "c140",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Cost per call"
+    },
+    {
+      "id": "c141",
+      "section": 11,
+      "sectionTitle": "11. Call results",
+      "name": "Cost per qualified call"
+    },
+    {
+      "id": "c142",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Valid versus invalid leads"
+    },
+    {
+      "id": "c143",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Duplicate leads"
+    },
+    {
+      "id": "c144",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Spam leads"
+    },
+    {
+      "id": "c145",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Correct service requested"
+    },
+    {
+      "id": "c146",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Inside versus outside the service area"
+    },
+    {
+      "id": "c147",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Contactable versus uncontactable leads"
+    },
+    {
+      "id": "c148",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Qualified versus unqualified leads"
+    },
+    {
+      "id": "c149",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Reason for disqualification"
+    },
+    {
+      "id": "c150",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Lead score, if used"
+    },
+    {
+      "id": "c151",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Response time"
+    },
+    {
+      "id": "c152",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Appointments booked"
+    },
+    {
+      "id": "c153",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Appointments attended"
+    },
+    {
+      "id": "c154",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Quotes issued"
+    },
+    {
+      "id": "c155",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Sales / jobs won"
+    },
+    {
+      "id": "c156",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Sales / jobs lost"
+    },
+    {
+      "id": "c157",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Lead-to-booking rate"
+    },
+    {
+      "id": "c158",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Lead-to-sale rate"
+    },
+    {
+      "id": "c159",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Time to close"
+    },
+    {
+      "id": "c160",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Revenue per lead"
+    },
+    {
+      "id": "c161",
+      "section": 12,
+      "sectionTitle": "12. Lead quality and sales outcomes",
+      "name": "Reasons for losing the sale"
+    },
+    {
+      "id": "c162",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Cost per qualified lead"
+    },
+    {
+      "id": "c163",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Cost per booking"
+    },
+    {
+      "id": "c164",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Cost per acquired customer"
+    },
+    {
+      "id": "c165",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Cost per completed job"
+    },
+    {
+      "id": "c166",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Attributed revenue"
+    },
+    {
+      "id": "c167",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Average sale / job value"
+    },
+    {
+      "id": "c168",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Gross profit"
+    },
+    {
+      "id": "c169",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "ROAS: attributed revenue \u00f7 ad spend"
+    },
+    {
+      "id": "c170",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "ROI, using a clearly defined profit and cost calculation"
+    },
+    {
+      "id": "c171",
+      "section": 13,
+      "sectionTitle": "13. Financial outcomes",
+      "name": "Customer lifetime value, if available"
+    },
+    {
+      "id": "c172",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Tracking tag / pixel status"
+    },
+    {
+      "id": "c173",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Events being recorded"
+    },
+    {
+      "id": "c174",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Correct conversion trigger"
+    },
+    {
+      "id": "c175",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Duplicate event handling"
+    },
+    {
+      "id": "c176",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "CRM attribution coverage"
+    },
+    {
+      "id": "c177",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Call-tracking coverage"
+    },
+    {
+      "id": "c178",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Missing data"
+    },
+    {
+      "id": "c179",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Data last updated"
+    },
+    {
+      "id": "c180",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Attribution window and model"
+    },
+    {
+      "id": "c181",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Whether results are observed, estimated or modeled"
+    },
+    {
+      "id": "c182",
+      "section": 14,
+      "sectionTitle": "14. Tracking and data reliability",
+      "name": "Whether recent leads have had enough time to become sales"
+    }
+  ]
+}
