@@ -6,4 +6,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "test": "node scripts/check.mjs && node scripts/check-step5.mjs && node scripts/check-engine.mjs && node scripts/check-api.mjs && node scripts/check-ui.mjs && node scripts/check-auth.mjs && node scripts/check-resume.mjs && node scripts/check-csv-batch.mjs && node scripts/check-human-review.mjs && node scripts/check-platform-flow.mjs && node scripts/check-meta-import.mjs && node scripts/check-openai-settings.mjs && node scripts/check-openai-settings-ui.mjs"
+  },
+  "dependencies": {
+    "postgres": "^3.4.7"
   }
+}
