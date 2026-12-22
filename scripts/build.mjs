@@ -8,4 +8,6 @@ const api=fs.readFileSync('server/openai-integration.js','utf8')+'\n'+fs.readFil
 const worker=`${core}\nconst adminEngineSource=${JSON.stringify(core)};\nconst masterCatalogue=${fs.readFileSync('src/master-criteria.json','utf8')};\nconst defaultRules=${fs.readFileSync('server/default-rules.json','utf8')};\n${api}\nconst assets=${JSON.stringify(assets)};\nexport default {async fetch(request,env={}){const handled=await api(request,env);if(handled)return withAuthCookies(request,handled);const u=new URL(request.url);const path=u.pathname==='/'?'/index.html':u.pathname;if(['/master-criteria.json','/criterion-availability.json'].includes(path)){const who=await identity(request,env);if(!admin(who,env))return json({error:'Administrator access required.'},who.id?403:401)}const entry=assets[path];if(!entry)return new Response('Not found',{status:404});const [type,binary,body]=entry;return new Response(binary?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):body,{headers:{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}};\n`;
 fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist/server',{recursive:true});fs.writeFileSync('dist/server/index.js',worker);fs.mkdirSync('dist/.openai',{recursive:true});fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
 
-fs.cpSync('drizzle','dist/.openai/drizzle',{recursive:true});
+if (fs.existsSync('.openai/hosting.json')) {
+  fs.copyFileSync('.openai/hosting.json', 'dist/.openai/hosting.json');
+}
